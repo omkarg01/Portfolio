@@ -95,6 +95,50 @@ export const stats = [
 export const projects = [
   {
     id: "01",
+    title: "Enterprise Support Agent",
+    subtitle: "Temporal Statechart · Hybrid RAG",
+    category: "Enterprise AI",
+    featured: true,
+    description:
+      "Customer-support agent for a demo cloud provider, built as a Python statechart on Temporal. It triages each message, answers from hybrid-search docs and read-only account tools, and a confidence gate auto-sends, routes to staff review, or hands off.",
+    outcome: "Grounded answers, and people check every money figure",
+    highlights: [
+      "Confidence-gated replies",
+      "Hybrid search + rerank",
+      "Tiered model routing",
+      "Staff ticket queues",
+    ],
+    flow: ["Screen", "Triage", "Retrieve + Tools", "Confidence Gate"],
+    stack: [
+      "Temporal",
+      "FastAPI",
+      "Qdrant",
+      "Postgres",
+      "Groq · Gemini · Claude",
+      "Next.js",
+    ],
+    preview: "support" as const,
+    mock: {
+      query:
+        "I think I was charged twice on my last invoice. Can I get a refund?",
+      intent: "BILLING_INQUIRY",
+      acuity: "Acuity 2 · Moderate",
+      tool: "my_invoices",
+      gate: "copilot",
+      gateReason: "Mentions a refund, so a person reviews it before sending",
+      ticket: {
+        id: "TKT-00042",
+        category: "refund",
+        queue: "queue_billing",
+        invoice: "INV-1042",
+        status: "Staff review",
+      },
+    },
+    href: "https://enterprise-support-agent-indol.vercel.app/",
+    github: "https://github.com/omkarg01/Enterprise-Support-Agent",
+  },
+  {
+    id: "02",
     title: "Exponentia Agent",
     subtitle: "RAG · Databricks",
     category: "Enterprise AI",
@@ -134,7 +178,7 @@ export const projects = [
     github: "",
   },
   {
-    id: "02",
+    id: "03",
     title: "Multi-Agent Commerce Desk",
     subtitle: "Agno + Groq",
     category: "Multi-Agent",
@@ -160,7 +204,7 @@ export const projects = [
     github: "https://github.com/omkarg01/multi-agent-commerce-desk",
   },
   {
-    id: "03",
+    id: "04",
     title: "HR Assist",
     subtitle: "MCP Server",
     category: "Agentic Tools",
@@ -186,7 +230,7 @@ export const projects = [
     github: "https://github.com/omkarg01/HR-Assist-MCP-Server",
   },
   {
-    id: "04",
+    id: "05",
     title: "ProShop",
     subtitle: "MERN + Tambo AI",
     category: "Full Stack · Generative UI",
@@ -217,7 +261,7 @@ export const projects = [
     github: "https://github.com/omkarg01/Proshop",
   },
   {
-    id: "05",
+    id: "06",
     title: "E-commerce RAG",
     subtitle: "Semantic Router",
     category: "RAG Pipeline",
@@ -239,7 +283,7 @@ export const projects = [
     github: "https://github.com/omkarg01/E-commerce-chatbot-tool",
   },
   {
-    id: "06",
+    id: "07",
     title: "Real Estate RAG",
     subtitle: "Research Tool",
     category: "Retrieval",
@@ -264,7 +308,7 @@ export const projects = [
     github: "https://github.com/omkarg01/Real-Estate-Research-Tool",
   },
   {
-    id: "07",
+    id: "08",
     title: "Memory Intelligence System",
     subtitle: "In progress",
     category: "Long-term Memory",
@@ -285,7 +329,7 @@ export const projects = [
     github: "",
   },
   {
-    id: "08",
+    id: "09",
     title: "AI PR Review Agent",
     subtitle: "In progress",
     category: "Developer Tools",

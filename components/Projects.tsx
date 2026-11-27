@@ -402,6 +402,114 @@ function PreviewExponentia({ project }: { project: Project }) {
   );
 }
 
+function PreviewSupport({ project }: { project: Project }) {
+  const mock = project.mock as {
+    query: string;
+    intent: string;
+    acuity: string;
+    tool: string;
+    gate: "handoff" | "copilot" | "auto";
+    gateReason: string;
+    ticket: {
+      id: string;
+      category: string;
+      queue: string;
+      invoice: string;
+      status: string;
+    };
+  };
+
+  const lanes = [
+    { key: "handoff", label: "Handoff", range: "< 0.50" },
+    { key: "copilot", label: "Co-pilot", range: "≥ 0.50" },
+    { key: "auto", label: "Auto-send", range: "≥ 0.90" },
+  ] as const;
+
+  return (
+    <PreviewShell title="support · temporal statechart" badge="STAFF REVIEW">
+      <div className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
+        <p className="text-[10px] tracking-[0.14em] text-white/40 uppercase">
+          Customer message
+        </p>
+        <p className="mt-1.5 text-sm leading-relaxed text-white/85">{mock.query}</p>
+      </div>
+
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.05 }}
+          className="rounded-xl border border-white/8 bg-white/[0.02] px-3 py-2.5"
+        >
+          <p className="text-[10px] tracking-[0.14em] text-white/40 uppercase">Triage</p>
+          <p className="mt-1 font-mono text-[11px] text-accent">{mock.intent}</p>
+          <p className="mt-0.5 text-[10px] text-white/45">{mock.acuity}</p>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.12 }}
+          className="rounded-xl border border-white/8 bg-white/[0.02] px-3 py-2.5"
+        >
+          <p className="text-[10px] tracking-[0.14em] text-white/40 uppercase">
+            Read-only tool
+          </p>
+          <p className="mt-1 font-mono text-[11px] text-sky-300/90">{mock.tool}()</p>
+          <p className="mt-0.5 text-[10px] text-white/45">SSO step-up checked</p>
+        </motion.div>
+      </div>
+
+      <div className="mt-4">
+        <p className="mb-2 text-[10px] tracking-[0.14em] text-white/40 uppercase">
+          Confidence gate
+        </p>
+        <div className="grid grid-cols-3 gap-1.5">
+          {lanes.map((lane) => {
+            const on = lane.key === mock.gate;
+            return (
+              <div
+                key={lane.key}
+                className={`rounded-lg border px-2 py-2 text-center ${
+                  on
+                    ? "border-accent/45 bg-accent/10"
+                    : "border-white/8 bg-white/[0.02]"
+                }`}
+              >
+                <p className={`text-[11px] font-semibold ${on ? "text-accent" : "text-white/45"}`}>
+                  {lane.label}
+                </p>
+                <p className="mt-0.5 font-mono text-[10px] text-white/35">{lane.range}</p>
+              </div>
+            );
+          })}
+        </div>
+        <p className="mt-2 text-[11px] text-white/50">{mock.gateReason}</p>
+      </div>
+
+      <div className="mt-4 rounded-xl border border-accent/30 bg-gradient-to-br from-accent/15 via-transparent to-sky-500/10 px-4 py-3">
+        <div className="flex items-center justify-between">
+          <p className="font-mono text-[12px] font-semibold text-white">{mock.ticket.id}</p>
+          <span className="rounded-full border border-accent/35 bg-accent/10 px-2 py-0.5 text-[10px] text-accent">
+            {mock.ticket.status}
+          </span>
+        </div>
+        <div className="mt-2 grid grid-cols-3 gap-2 text-[10px]">
+          {[
+            ["Category", mock.ticket.category],
+            ["Invoice", mock.ticket.invoice],
+            ["Queue", mock.ticket.queue],
+          ].map(([k, v]) => (
+            <div key={k}>
+              <p className="text-white/40">{k}</p>
+              <p className="mt-0.5 font-mono text-white/80">{v}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </PreviewShell>
+  );
+}
+
 function PreviewSoon({ project }: { project: Project }) {
   const mock = project.mock as {
     status?: string;
@@ -467,6 +575,7 @@ function ProjectPreview({ project }: { project: Project }) {
   if (project.preview === "research") return <PreviewResearch project={project} />;
   if (project.preview === "tambo") return <PreviewTambo project={project} />;
   if (project.preview === "exponentia") return <PreviewExponentia project={project} />;
+  if (project.preview === "support") return <PreviewSupport project={project} />;
   return <PreviewSoon project={project} />;
 }
 
